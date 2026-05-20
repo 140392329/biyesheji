@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Node / Vite
+node_modules/
+dist/
+dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# IDE / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# Large datasets, videos, model weights, and generated inference outputs
+data/
+backend/ckpts/
+backend/temp/
+backend/*.pt
+*.pth
+*.pth.tar
+*.onnx
+*.mp4
+*.avi
+*.mov
+frames/
+density_vis/
+
+# Rendered document build output
+rendered_revised_thesis/
+rendered_revised_thesis_fixed/
+_target_docx_path.txt

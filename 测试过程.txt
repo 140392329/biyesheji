@@ -1,0 +1,275 @@
+root@autodl-container-c35b448a49-e86f67ae:~/autodl-tmp/crowd_analysis-master#     python backend/finetune.py \
+>         --data_dir data/UCF_QNRF \
+>         --pretrained backend/ckpts/PartAmodel_best.pth.tar \
+>         --epochs 50 \
+>         --batch_size 32 \
+>         --crop_size 512 \
+>         --max_size 1024 \
+>         --sparse_threshold 10 \
+>         --sparse_oversample_ratio 3.0 \
+>         --count_loss_weight 0.1
+[INFO] GPU        : NVIDIA GeForce RTX 4080 SUPER  (31.5 GB)
+[INFO] 设备        : cuda:0  |  PyTorch: 2.0.0+cu118
+[INFO] 混合精度    : 启用
+[INFO] batch_size  : 32  |  crop: 512  |  max_size: 1024
+[INFO] 稀疏阈值    : 10 人  | 过采样倍率: 3.0x  | CountLoss 权重: 0.1
+[INFO] 预训练权重  : backend/ckpts/PartAmodel_best.pth.tar
+[Dataset] 加载 train 集: 1201 张图片  | 稀疏样本(≤10人): 0 张
+[Dataset] 加载 test 集: 334 张图片  | 稀疏样本(≤10人): 0 张
+[INFO] 训练集: 1201 张  |  验证集: 334 张
+
+=================================================================
+  开始微调  |  50 epochs  |  lr = 5e-06
+=================================================================
+
+^CTraceback (most recent call last):
+  File "backend/finetune.py", line 325, in <module>
+    main()
+  File "backend/finetune.py", line 228, in main
+    for step, (images, targets) in enumerate(train_loader):
+  File "/root/miniconda3/lib/python3.8/site-packages/torch/utils/data/dataloader.py", line 634, in __next__
+    data = self._next_data()
+  File "/root/miniconda3/lib/python3.8/site-packages/torch/utils/data/dataloader.py", line 1329, in _next_data
+    idx, data = self._get_data()
+  File "/root/miniconda3/lib/python3.8/site-packages/torch/utils/data/dataloader.py", line 1285, in _get_data
+    success, data = self._try_get_data()
+  File "/root/miniconda3/lib/python3.8/site-packages/torch/utils/data/dataloader.py", line 1133, in _try_get_data
+    data = self._data_queue.get(timeout=timeout)
+  File "/root/miniconda3/lib/python3.8/queue.py", line 179, in get
+    self.not_empty.wait(remaining)
+  File "/root/miniconda3/lib/python3.8/threading.py", line 306, in wait
+    gotit = waiter.acquire(True, timeout)
+KeyboardInterrupt
+^CError in atexit._run_exitfuncs:
+Traceback (most recent call last):
+  File "/root/miniconda3/lib/python3.8/site-packages/torch/utils/data/dataloader.py", line 1473, in _clean_up_worker
+    w.join(timeout=_utils.MP_STATUS_CHECK_INTERVAL)
+  File "/root/miniconda3/lib/python3.8/multiprocessing/process.py", line 149, in join
+    res = self._popen.wait(timeout)
+  File "/root/miniconda3/lib/python3.8/multiprocessing/popen_fork.py", line 44, in wait
+    if not wait([self.sentinel], timeout):
+  File "/root/miniconda3/lib/python3.8/multiprocessing/connection.py", line 931, in wait
+    ready = selector.select(timeout)
+  File "/root/miniconda3/lib/python3.8/selectors.py", line 415, in select
+    fd_event_list = self._selector.poll(timeout)
+KeyboardInterrupt
+
+root@autodl-container-c35b448a49-e86f67ae:~/autodl-tmp/crowd_analysis-master#     python backend/finetune.py \
+>         --data_dir data/UCF_QNRF \
+>         --pretrained backend/ckpts/PartAmodel_best.pth.tar \
+>         --epochs 50 \
+>         --batch_size 8 \
+>         --crop_size 512 \
+>         --max_size 1024
+[INFO] GPU        : NVIDIA GeForce RTX 4080 SUPER  (31.5 GB)
+[INFO] 设备        : cuda:0
+[INFO] PyTorch     : 2.0.0+cu118
+[INFO] 混合精度    : 启用 (AMP)
+[INFO] batch_size  : 8  |  crop_size: 512  |  max_size: 1024
+[INFO] 梯度累积    : 1 步  (等效 batch = 8)
+[INFO] 预训练权重  : backend/ckpts/PartAmodel_best.pth.tar
+[Dataset] 加载 train 集: 1201 张图片  | 稀疏样本(≤10人): 0 张
+[Dataset] 加载 test 集: 334 张图片  | 稀疏样本(≤10人): 0 张
+[INFO] 训练集: 1201 张  |  验证集: 334 张
+
+============================================================
+  开始微调  |  50 epochs  |  lr = 5e-06
+============================================================
+
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Epoch [  1/50] Loss: 0.0224 | Val MAE: 159.74 | LR: 5.00e-06 | Time: 189.7s  Mem: 0.3/3.2GB
+  >> 新最优! MAE = 159.74  已保存
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Epoch [  2/50] Loss: 0.0172 | Val MAE: 134.19 | LR: 5.00e-06 | Time: 186.8s  Mem: 0.3/3.2GB
+  >> 新最优! MAE = 134.19  已保存
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Epoch [  3/50] Loss: 0.0143 | Val MAE: 118.86 | LR: 5.00e-06 | Time: 183.8s  Mem: 0.3/3.2GB
+  >> 新最优! MAE = 118.86  已保存
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Epoch [  4/50] Loss: 0.0120 | Val MAE: 108.63 | LR: 5.00e-06 | Time: 175.7s  Mem: 0.3/3.2GB
+  >> 新最优! MAE = 108.63  已保存
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Epoch [  5/50] Loss: 0.0107 | Val MAE: 101.48 | LR: 5.00e-06 | Time: 175.3s  Mem: 0.3/3.2GB
+  >> 新最优! MAE = 101.48  已保存
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Epoch [  6/50] Loss: 0.0097 | Val MAE: 95.82 | LR: 5.00e-06 | Time: 181.5s  Mem: 0.3/3.2GB
+  >> 新最优! MAE = 95.82  已保存
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Epoch [  7/50] Loss: 0.0094 | Val MAE: 92.27 | LR: 5.00e-06 | Time: 188.3s  Mem: 0.3/3.2GB
+  >> 新最优! MAE = 92.27  已保存
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Epoch [  8/50] Loss: 0.0088 | Val MAE: 89.01 | LR: 5.00e-06 | Time: 177.0s  Mem: 0.3/3.2GB
+  >> 新最优! MAE = 89.01  已保存
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Epoch [  9/50] Loss: 0.0085 | Val MAE: 86.83 | LR: 5.00e-06 | Time: 175.3s  Mem: 0.3/3.2GB
+  >> 新最优! MAE = 86.83  已保存
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Epoch [ 10/50] Loss: 0.0080 | Val MAE: 85.22 | LR: 5.00e-06 | Time: 166.8s  Mem: 0.3/3.2GB
+  >> 新最优! MAE = 85.22  已保存
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Epoch [ 11/50] Loss: 0.0083 | Val MAE: 84.05 | LR: 5.00e-06 | Time: 170.5s  Mem: 0.3/3.2GB
+  >> 新最优! MAE = 84.05  已保存
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Epoch [ 12/50] Loss: 0.0077 | Val MAE: 83.07 | LR: 5.00e-06 | Time: 182.7s  Mem: 0.3/3.2GB
+  >> 新最优! MAE = 83.07  已保存
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Epoch [ 13/50] Loss: 0.0080 | Val MAE: 82.22 | LR: 5.00e-06 | Time: 180.3s  Mem: 0.3/3.2GB
+  >> 新最优! MAE = 82.22  已保存
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Epoch [ 14/50] Loss: 0.0078 | Val MAE: 81.60 | LR: 5.00e-06 | Time: 177.3s  Mem: 0.3/3.2GB
+  >> 新最优! MAE = 81.60  已保存
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Epoch [ 15/50] Loss: 0.0075 | Val MAE: 81.07 | LR: 5.00e-06 | Time: 172.8s  Mem: 0.3/3.2GB
+  >> 新最优! MAE = 81.07  已保存
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Epoch [ 16/50] Loss: 0.0073 | Val MAE: 80.85 | LR: 5.00e-06 | Time: 175.8s  Mem: 0.3/3.2GB
+  >> 新最优! MAE = 80.85  已保存
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Epoch [ 17/50] Loss: 0.0074 | Val MAE: 80.73 | LR: 5.00e-06 | Time: 183.0s  Mem: 0.3/3.2GB
+  >> 新最优! MAE = 80.73  已保存
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Epoch [ 18/50] Loss: 0.0077 | Val MAE: 80.60 | LR: 5.00e-06 | Time: 174.9s  Mem: 0.3/3.2GB
+  >> 新最优! MAE = 80.60  已保存
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Epoch [ 19/50] Loss: 0.0070 | Val MAE: 80.54 | LR: 5.00e-06 | Time: 177.8s  Mem: 0.3/3.2GB
+  >> 新最优! MAE = 80.54  已保存
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Epoch [ 20/50] Loss: 0.0074 | Val MAE: 80.67 | LR: 5.00e-06 | Time: 184.5s  Mem: 0.3/3.2GB
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Epoch [ 21/50] Loss: 0.0073 | Val MAE: 80.77 | LR: 5.00e-06 | Time: 209.1s  Mem: 0.3/3.2GB
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Epoch [ 22/50] Loss: 0.0072 | Val MAE: 81.01 | LR: 5.00e-06 | Time: 190.1s  Mem: 0.3/3.2GB
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Epoch [ 23/50] Loss: 0.0075 | Val MAE: 81.13 | LR: 5.00e-06 | Time: 191.5s  Mem: 0.3/3.2GB
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Epoch [ 24/50] Loss: 0.0074 | Val MAE: 81.44 | LR: 5.00e-06 | Time: 191.6s  Mem: 0.3/3.2GB
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Epoch [ 25/50] Loss: 0.0071 | Val MAE: 81.77 | LR: 5.00e-06 | Time: 187.4s  Mem: 0.3/3.2GB
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Epoch [ 26/50] Loss: 0.0069 | Val MAE: 82.04 | LR: 5.00e-06 | Time: 171.6s  Mem: 0.3/3.2GB
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Epoch [ 27/50] Loss: 0.0073 | Val MAE: 82.30 | LR: 5.00e-06 | Time: 170.7s  Mem: 0.3/3.2GB
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Epoch [ 28/50] Loss: 0.0073 | Val MAE: 82.83 | LR: 5.00e-06 | Time: 171.0s  Mem: 0.3/3.2GB
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Epoch [ 29/50] Loss: 0.0070 | Val MAE: 83.20 | LR: 5.00e-06 | Time: 174.2s  Mem: 0.3/3.2GB
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Epoch [ 30/50] Loss: 0.0070 | Val MAE: 83.54 | LR: 2.50e-06 | Time: 177.4s  Mem: 0.3/3.2GB
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Epoch [ 31/50] Loss: 0.0070 | Val MAE: 83.70 | LR: 2.50e-06 | Time: 190.2s  Mem: 0.3/3.2GB
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Epoch [ 32/50] Loss: 0.0070 | Val MAE: 83.86 | LR: 2.50e-06 | Time: 199.5s  Mem: 0.3/3.2GB
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Epoch [ 33/50] Loss: 0.0068 | Val MAE: 84.06 | LR: 2.50e-06 | Time: 191.6s  Mem: 0.3/3.2GB
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 61 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Corrupt JPEG data: 21 extraneous bytes before marker 0xd9
+Epoch [ 34/50] Loss: 0.0067 | Val MAE: 84.26 | LR: 2.50e-06 | Time: 194.2s  Mem: 0.3/3.2GB
+
+早停: Val MAE 已连续 15 轮无改善
+
+============================================================
+  微调完成!  最佳 Val MAE : 80.54
+  权重       : backend/ckpts/finetuned_best.pth.tar
+  训练日志   : data/loss_data.json
+============================================================
